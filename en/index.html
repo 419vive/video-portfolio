@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -17,261 +17,165 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" hreflang="zh-Hant" href="https://419vive.github.io/video-portfolio/">
 <link rel="alternate" hreflang="en" href="https://419vive.github.io/video-portfolio/en/">
-<style>
-:root{
-  --paper:#f3ecdf; --ink:#1d1a16; --soft:#6b6257; --line:#cdbfa8;
-  --card:#fbf7ef; --accent:#c8472b; --tape:#e9d48a; --film:#15130f;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);
-  font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.6;
-  background-image:radial-gradient(rgba(0,0,0,.035) 1px,transparent 1px);background-size:5px 5px}
-a{color:inherit}
-.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
-
-.lang-switcher{background:var(--ink);color:var(--paper);padding:10px 0;text-align:center}
-.lang-switcher .wrap{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap}
-.lang-switcher span{font-size:14px;font-weight:500}
-.lang-btn{display:inline-block;padding:6px 16px;border-radius:999px;text-decoration:none;font-size:14px;font-weight:600;transition:all .15s}
-.lang-btn.active{background:var(--paper);color:var(--ink)}
-.lang-btn:not(.active){background:transparent;color:var(--paper);border:1.5px solid var(--paper)}
-.lang-btn:not(.active):hover{background:rgba(255,255,255,.15)}
-
-header{padding:44px 0 18px}
-.kicker{font-size:13px;letter-spacing:.18em;color:var(--soft)}
-h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(40px,8vw,84px);
-  line-height:1.05;margin:.1em 0 .15em;letter-spacing:.01em}
-h1 small{display:block;font-family:inherit;font-size:.28em;color:var(--soft);letter-spacing:.2em;margin-top:.5em;font-style:italic}
-.lede{max-width:44em;font-size:17px;margin:0 0 18px}
-.lede b{background:linear-gradient(transparent 62%,var(--tape) 62%)}
-.cta{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 6px}
-button,.btn{font:inherit;cursor:pointer;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);
-  padding:9px 16px;border-radius:999px;text-decoration:none;display:inline-block}
-.btn.go{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
-button:focus-visible,.btn:focus-visible,.card:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.note{font-size:13.5px;color:var(--soft);border-left:3px solid var(--line);padding-left:10px;margin:18px 0 0;max-width:52em}
-nav.filters{position:sticky;top:0;z-index:5;background:rgba(243,236,223,.94);backdrop-filter:blur(6px);
-  border-block:1px solid var(--line);margin-top:22px}
-nav.filters .wrap{display:flex;gap:8px;overflow-x:auto;padding-block:10px}
-nav.filters button{white-space:nowrap;padding:6px 14px;font-size:14.5px}
-nav.filters button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
-main{padding:26px 0 60px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px 18px}
-.card{position:relative;background:var(--card);border:1px solid var(--line);padding:10px 10px 12px;cursor:pointer;
-  box-shadow:0 1px 0 rgba(0,0,0,.06),0 10px 18px -14px rgba(0,0,0,.45);transition:transform .18s}
-.card:nth-child(3n+1){transform:rotate(-.6deg)} .card:nth-child(3n+2){transform:rotate(.5deg)}
-.card:hover{transform:rotate(0) translateY(-3px)}
-.card::before{content:"";position:absolute;top:-9px;left:50%;width:74px;height:18px;margin-left:-37px;
-  background:var(--tape);opacity:.85;transform:rotate(-2deg)}
-.thumb{position:relative;aspect-ratio:16/10;background:var(--film);overflow:hidden}
-.thumb video,.thumb img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
-.thumb .play{position:absolute;inset:auto auto 8px 8px;background:rgba(21,19,15,.78);color:#fff;font-size:12.5px;
-  padding:3px 9px;border-radius:999px}
-.num{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--soft);margin-top:9px;display:flex;justify-content:space-between}
-.card h2{font-size:16.5px;font-weight:600;margin:2px 0 0;line-height:1.4}
-.hidden{display:none}
-dialog{border:0;padding:0;background:var(--film);color:#f4efe6;width:min(1000px,100vw - 16px);max-height:calc(100vh - 16px);
-  border-radius:6px}
-dialog::backdrop{background:rgba(12,10,8,.82)}
-.stage{background:#000;display:flex;justify-content:center}
-.stage video{max-width:100%;max-height:70vh;display:block}
-.bar{display:flex;align-items:center;gap:10px;padding:12px 14px;flex-wrap:wrap}
-.bar .t{flex:1 1 220px;min-width:0}
-.bar .t b{display:block;font-size:17px}
-.bar .t span{font-size:13px;color:#b9ad9b}
-.bar button,.bar a{background:transparent;color:#f4efe6;border-color:#8d8170;padding:7px 14px;font-size:14.5px}
-.bar button.next{background:var(--accent);border-color:var(--accent);font-weight:600}
-footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:14.5px;color:var(--soft)}
-footer b{color:var(--ink)}
-@media (prefers-reduced-motion:reduce){.card,.card:hover{transform:none;transition:none}html{scroll-behavior:auto}}
-</style>
+<link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
 
-<div class="lang-switcher">
-  <div class="wrap">
-    <span>Language:</span>
-    <a href="./" class="lang-btn active">English</a>
-    <a href="../" class="lang-btn">中文 (Mandarin)</a>
-  </div>
-</div>
+<a class="skip" href="#work">Skip to all work</a>
 
-<header class="wrap">
-  <div class="kicker">VIDEO PORTFOLIO &middot; 2026</div>
-  <h1>Jerry Lai<small>Video Editing Portfolio</small></h1>
-  <p class="lede">This collection features <b><span id="total"></span> videos I created</b><span id="breakdown"></span>. Click any thumbnail to play. When a video ends, hit "Next" to continue through the entire collection.</p>
-  <div class="cta">
-    <button class="btn go" id="playAll">&#9654; Start from the first video</button>
-    <a class="btn" href="https://jerrylai.netlify.app/gallery/" target="_blank" rel="noopener">Full portfolio site</a>
+<header class="site-header">
+  <a class="brand" href="#top">Jerry Lai</a>
+  <nav class="nav" id="nav" aria-label="Main">
+    <a href="#work">All videos</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="header-actions">
+    <div class="lang" role="group" aria-label="Language / 語言">
+      <button type="button" aria-pressed="false" lang="zh-Hant" onclick="location.href='../'">中文</button>
+      <button type="button" aria-pressed="true" lang="en" onclick="location.href='./'">English</button>
+    </div>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
   </div>
-  <p class="note">Notes: "Client Work" includes videos I produced for real clients. For the Dubai property projects (17 videos), I handled scripting, editing, and subtitles. For Xiaotaiyang Education, I handled editing, subtitles, animated charts, and audio mixing. "Ads &amp; Pitch Samples" are spec work and pitch reels; the fortune-telling series uses placeholder branding and AI voiceover. Concept films feature fictional products and brands. The three finance anchor videos are demos only and not investment advice. "Original Work" includes personal short films and 3D projects. "Higgsfield Tutorials" feature me on camera demonstrating scene and outfit swaps. "AI Demos" showcase my editing, subtitles, and pacing design using AI video tools; brands and scenes are for demonstration only and are not live client ads.</p>
 </header>
 
-<nav class="filters" aria-label="Filter by category"><div class="wrap" id="filters"></div></nav>
+<main id="top">
 
-<main class="wrap">
-  <div class="grid" id="grid"></div>
+<section class="hero">
+  <div class="hero-content">
+    <h1>Jerry Lai</h1>
+    <p class="hero-sub"><span>Video editing portfolio</span><span class="sep" aria-hidden="true"></span><span>2026</span></p>
+    <p class="hero-intro">79 videos: client work, pitch samples, and original work.</p>
+    <div class="actions">
+      <button class="btn primary" type="button" data-play-all>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7z"/></svg>
+        Start from the first video
+      </button>
+      <a class="btn secondary" href="https://jerrylai.netlify.app/gallery/" target="_blank" rel="noopener">
+        Full portfolio site
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+      </a>
+    </div>
+  </div>
+  <div class="hero-strip" id="heroStrip"></div>
+</section>
+
+<div class="scenes">
+  <section class="scene" id="sceneClient">
+    <div class="scene-copy">
+      <p class="scene-category">Client Work</p>
+      <h2 class="scene-title">Dubai Properties & Education Brand</h2>
+      <p class="scene-desc">For the Dubai property projects (17 videos), I handled scripting, editing, and subtitles.</p>
+      <p class="scene-desc">For Xiaotaiyang Education, I handled editing, subtitles, animated charts, and audio mixing.</p>
+      <div class="actions">
+        <button class="btn primary" type="button" data-idx="18">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7z"/></svg>
+          Watch client work
+        </button>
+      </div>
+    </div>
+    <div class="scene-films" id="clientFilms"></div>
+  </section>
+
+  <section class="scene light reverse" id="scenePitch">
+    <div class="scene-copy">
+      <p class="scene-category">Ads & Pitch Samples</p>
+      <h2 class="scene-title">Concept Films & Pitch Reels</h2>
+      <p class="scene-desc">Spec work and pitch reels; the fortune-telling series uses placeholder branding and AI voiceover.</p>
+      <p class="scene-desc">Concept films feature fictional products and brands.</p>
+      <div class="actions">
+        <button class="btn primary" type="button" data-idx="37">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7z"/></svg>
+          Watch pitch samples
+        </button>
+      </div>
+    </div>
+    <div class="scene-films" id="pitchFilms"></div>
+  </section>
+
+  <section class="scene" id="sceneOriginal">
+    <div class="scene-copy">
+      <p class="scene-category">Original Work</p>
+      <h2 class="scene-title">Know the Ground</h2>
+      <p class="scene-desc">Part of the Sun Tzu trilogy. Personal short films and 3D projects.</p>
+      <div class="actions">
+        <button class="btn primary" type="button" data-idx="52">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7z"/></svg>
+          Watch this film
+        </button>
+        <a class="btn secondary" href="#work">All videos</a>
+      </div>
+    </div>
+    <div class="scene-films" id="originalMain"></div>
+  </section>
+</div>
+
+<section class="archive" id="work">
+  <div class="wrap">
+    <div class="archive-head">
+      <h2>All videos</h2>
+      <p>Browse all work by category.</p>
+    </div>
+    <nav class="filters" id="filterNav" aria-label="Filter by category">
+      <div class="filter-list" id="filters"></div>
+    </nav>
+    <div id="groups"></div>
+  </div>
+</section>
+
 </main>
 
-<footer><div class="wrap">
-  <b>Jerry Lai</b> &nbsp; Kaohsiung &nbsp;|&nbsp; <a href="https://jerrylai.netlify.app/" target="_blank" rel="noopener">Full portfolio &amp; contact</a>
-</div></footer>
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <div class="contact-main">
+      <h2>Jerry Lai</h2>
+      <div class="contact-side">
+        <p>Kaohsiung</p>
+        <a class="btn primary" href="https://jerrylai.netlify.app/" target="_blank" rel="noopener">
+          Full portfolio & contact
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="contact-bottom">
+      <span>© 2026 Jerry Lai</span>
+      <a href="#top">
+        Back to top
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
 
-<dialog id="dlg" aria-label="Video player">
-  <div class="stage"><video id="player" controls playsinline></video></div>
-  <div class="bar">
-    <div class="t"><b id="dTitle"></b><span id="dMeta"></span></div>
-    <button id="prev">&larr; Previous</button>
-    <button id="next" class="next">Next &rarr;</button>
-    <a class="btn" id="open" target="_blank" rel="noopener">Project page</a>
-    <button id="close">Close</button>
+<dialog id="dlg" aria-labelledby="dTitle">
+  <div class="player-stage"><video id="player" controls playsinline preload="none"></video></div>
+  <div class="player-info">
+    <h2 id="dTitle"></h2>
+    <p id="dMeta"></p>
+    <p class="player-note" id="dNote"></p>
+  </div>
+  <div class="player-controls">
+    <button class="btn secondary" id="prev" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+      Previous
+    </button>
+    <button class="btn primary" id="next" type="button">
+      <span id="nextLabel">Next</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+    </button>
+    <span class="spacer"></span>
+    <a class="btn secondary" id="open" target="_blank" rel="noopener">
+      Project page
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+    </a>
+    <button class="btn secondary" id="close" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+      Close
+    </button>
   </div>
 </dialog>
 
-<script>
-const B = "https://jerrylai.netlify.app";
-const M = "https://419vive.github.io/metaverse-video-portfolio";
-const mv = (cat,title,f)=>({cat,title,src:`${M}/v/${f}.mp4`,poster:`${M}/v/${f}.jpg`,page:`${M}/`});
-const lv = (cat,title,f)=>({cat,title,src:`../v/${f}.mp4`,poster:`../v/${f}.jpg`,page:`../v/${f}.mp4`});
-const ex = (cat,title,src,poster,page)=>({cat,title,src,poster:`../v/poster-${poster}.jpg`,page});
-const CLIENT = [
- mv("Client Work: Property Ads","Aldar Canopies Property Ad (43s)","ad-aldar-canopies"),
- mv("Client Work: Property Ads","Aldar Sei Property Ad (46s)","ad-aldar-sei"),
- mv("Client Work: Property Ads","DAMAC Lagoon Views Property Ad (56s)","ad-damac-lagoon-views"),
- mv("Client Work: Property Ads","DAMAC Safa Gate Property Ad (59s)","ad-damac-safa-gate"),
- mv("Client Work: Social Shorts","Does Dubai Really Not Rely on Oil?","s01"),
- mv("Client Work: Social Shorts","What You Can Ask at This Seminar","s02"),
- mv("Client Work: Social Shorts","How Long from Purchase to First Rent?","s03"),
- mv("Client Work: Social Shorts","Three Projects, Three Lifestyles","s04"),
- mv("Client Work: Social Shorts","Same Address: Office and Home","s05"),
- mv("Client Work: Social Shorts","A Chelsea Pitch on the Rooftop","s06"),
- mv("Client Work: Social Shorts","Who Is Moving to Dubai?","s07"),
- mv("Client Work: Social Shorts","The Park, the Canal, and That Road","s08"),
- mv("Client Work: Social Shorts","Metro Access or Ocean View?","s09"),
- mv("Client Work: Social Shorts","Buying a Dubai 1BR for 12M TWD: 5 Years Later","s10"),
- mv("Client Work: Social Shorts","The Most Valuable Is Often the Scarcest","s11"),
- mv("Client Work: Social Shorts","Escrow: Where Does Your Money Go?","s12"),
- mv("Client Work: Social Shorts","Safa Gate: Park, Canal, and Boulevard","s13"),
- ex("Client Work: Property Ads","5 Things for Landlords (52s)","https://jerrylai.netlify.app/case/property/v/landlord5.mp4","landlord5","https://jerrylai.netlify.app/case-property/"),
- ex("Client Work: Property Ads","Who Is DAMAC? (25s)","https://jerrylai.netlify.app/case/property/v/damac-who.mp4","damac-who","https://jerrylai.netlify.app/case-property/"),
- ex("Client Work: Property Ads","Danube A: Commercial Scarcity (30s)","https://jerrylai.netlify.app/case/property/v/danube-a.mp4","danube-a","https://jerrylai.netlify.app/case-property/"),
- ex("Client Work: Property Ads","Danube B: Move-In Ready Rental (28s)","https://jerrylai.netlify.app/case/property/v/danube-b.mp4","danube-b","https://jerrylai.netlify.app/case-property/"),
- ex("Client Work: Property Ads","DAMAC Chelsea Residences (66s)","https://jerrylai.netlify.app/case/property/v/damac-chelsea.mp4","damac-chelsea","https://jerrylai.netlify.app/case-property/"),
- lv("Client Work: Education Brand","Xiaotaiyang Education 001: Weiwei Growth Story (110s)","xiaotaiyang-001"),
- lv("Client Work: Education Brand","Xiaotaiyang Education 002: Yiqian (211s)","xiaotaiyang-002"),
- lv("Client Work: Education Brand","Xiaotaiyang Education: Modern Kids (Dual Interview Edit, 180s)","xiaotaiyang-003"),
- lv("Client Work: Education Brand","Xiaotaiyang Education: Animated Chart Template Demo","xiaotaiyang-chart-demo"),
- lv("Ads & Pitch Samples: Ads","Apollo 90s Ad (with subtitles)","apollo-ad-90s"),
- lv("Ads & Pitch Samples: Finance","OK Consumer Finance Pitch Reel (30s)","ok-finance-30s"),
- lv("Ads & Pitch Samples: Finance","Alder Ridge Partners: Investment Commentary with Motion Charts (Fictional, 34s)","spec-alder-ridge"),
- lv("Ads & Pitch Samples: Markets","Wanbao Investment After-Hours Analysis: AI Anchor Demo, Formal Voice A (68s)","anchor-formal-a"),
- lv("Ads & Pitch Samples: Markets","Wanbao Investment After-Hours Analysis: AI Anchor Demo, Formal Voice B (81s)","anchor-formal-b"),
- lv("Ads & Pitch Samples: Markets","Wanbao Investment After-Hours Analysis: AI Anchor Demo, Creative Mime Version (81s)","anchor-creative-mime"),
- lv("Ads & Pitch Samples: Fortune","Fortune Short 01: Wealth (Hand-drawn Animation)","mingli-01-wealth"),
- lv("Ads & Pitch Samples: Fortune","Fortune Short 02: Love (Hand-drawn Animation)","mingli-02-love"),
- lv("Ads & Pitch Samples: Fortune","Fortune Short 03: Career (Hand-drawn Animation)","mingli-03-career"),
- lv("Ads & Pitch Samples: Fortune","Fortune Short 04: Wealth (Live-action Style)","mingli-04-wealth-live"),
- lv("Ads & Pitch Samples: Fortune","Fortune Short 05: Concept Explainer (54s)","mingli-05-explainer"),
- lv("Ads & Pitch Samples: Concepts","Ceramic Travel Mug (8s Motion Clip)","spec-tumbler-8s"),
- lv("Ads & Pitch Samples: Concepts","Terracotta 01: Warm Tones (12s)","spec-terracotta-01"),
- lv("Ads & Pitch Samples: Concepts","Terracotta 02: Still Life Styling (12s)","spec-terracotta-02"),
- lv("Ads & Pitch Samples: Concepts","Terracotta 03: Desk Scene (12s)","spec-terracotta-03"),
- lv("Ads & Pitch Samples: Concepts","Terracotta 04: Music and Sound Design Edit (15s)","spec-terracotta-04-sound"),
- lv("Ads & Pitch Samples: Concepts","Little Fold (15s Concept Film with Sound)","spec-little-fold"),
- lv("Ads & Pitch Samples: Concepts","Kiln (15s Launch Ad)","spec-kiln-15s"),
- lv("Ads & Pitch Samples: Concepts","Sneaker Motion Showcase (15s)","spec-sneaker-showreel"),
- lv("Higgsfield Tutorials: Scene & Outfit Swaps","Background and Outfit Swap: 3-Panel Comparison (6s)","swap-compare-6s"),
- lv("Higgsfield Tutorials: Scene & Outfit Swaps","Step-by-Step: Original to New Scene to Suit (12s)","swap-steps-12s"),
- lv("Higgsfield Tutorials: Tutorial Videos","Higgsfield Full Tutorial (11m 16s)","higgsfield-tutorial-full"),
- lv("On-Camera","iPhone Duo Foldable: Comedy Short (50s)","iphone-duo"),
- lv("Product Demos: Agentic OS","RTI Agentic OS: 3D Demo (2m 45s)","rti-3d-demo"),
- lv("Product Demos: Agentic OS","RTI Agentic OS: Full Walkthrough (23m 20s)","rti-demo-full"),
- ex("Original Work: Sun Tzu Trilogy","Water Has No Fixed Form (30s)","https://419vive.github.io/no-fixed-form/assets/no-fixed-form.mp4","no-fixed-form","https://419vive.github.io/no-fixed-form/"),
- ex("Original Work: Sun Tzu Trilogy","Know the Ground (21s)","https://419vive.github.io/no-fixed-form/assets/know-the-ground.mp4","know-the-ground","https://419vive.github.io/no-fixed-form/"),
- ex("Original Work: Sun Tzu Trilogy","Make Value Visible (21s)","https://419vive.github.io/no-fixed-form/assets/value-made-visible.mp4","value-made-visible","https://419vive.github.io/no-fixed-form/"),
- ex("Original Work: Motion Explainers","Beneath the Quiet: Earth Science Explainer (78s)","https://419vive.github.io/no-fixed-form/earth-science/beneath-the-quiet.mp4","beneath-the-quiet","https://419vive.github.io/no-fixed-form/earth-science/"),
- ex("Original Work: 3D","AURA Speaker: 3D Product Film","https://jerrylai-3d.netlify.app/assets/aura-speaker.mp4","aura-speaker","https://jerrylai-3d.netlify.app/"),
- ex("Original Work: 3D","ISO Campus: Day-to-Night 3D Film","https://jerrylai-3d.netlify.app/assets/iso-campus.mp4","iso-campus","https://jerrylai-3d.netlify.app/"),
- ex("Original Work: 3D","ORBIT: 3D Logo Animation","https://jerrylai-3d.netlify.app/assets/orbit-mark.mp4","orbit-mark","https://jerrylai-3d.netlify.app/"),
- lv("Original Work: English Teaching","Teacher Jerry's Classroom: AI Avatar and Cloned Voice (95s)","teacher-jerry-classroom"),
-];
-const DEMO = [
- ["Real Estate","Dubai Pre-sale Property: Day to Dusk","property-exterior-day-dusk"],
- ["Real Estate","Dubai City Context: International Location","property-dubai-skyline-context"],
- ["Real Estate","AI Interior: Living Room Lifestyle","property-interior-living"],
- ["Real Estate","Amenities Suite: Pool, Gym, Lounge","property-amenities-suite"],
- ["Real Estate","Pre-sale Info Card: Payment and Handover Process","property-investment-info-card"],
- ["Real Estate","Taiwan Market Version: Property Context Edit","property-taiwan-localized-cut"],
- ["Story Shorts","After Losing It All, He Spent His Last Bet on Sand","realestate-entrepreneur-story-01"],
- ["Story Shorts","Another Day in Line","realestate-lifestyle-contrast-01"],
- ["Story Shorts","No One Can Promise Growth; Rental Income Can Be Calculated","realestate-data-trust-01"],
- ["Product Ads","Mechanical Watch: Macro Material Narrative","luxury-watch-macro"],
- ["Product Ads","E-commerce Product Variants: 3-Color Post-Production","ecommerce-product-variants"],
- ["Product Ads","Concept Car Night Reveal: Contours and Reflections","automotive-night-reveal"],
- ["Food & Beverage","Coffee Pour: Loopable Product Shot","food-coffee-pour"],
- ["Food & Beverage","Night Market Griddle: Close-Up Steam","food-night-market-sizzle"],
- ["People & Fashion","Fashion Key Visual: ABG Futuristic Styling","beauty-abg-character-motion"],
- ["Tech","SaaS Process Visual: Abstract Module Animation","tech-saas-explainer"],
- ["Hospitality","Hotel Arrival Experience: Lobby to Suite","hotel-suite-arrival"],
- ["Social Shorts","Food Dialogue Short with Subtitles","food-dialogue-10s",1],
- ["Social Shorts","Travel Selfie Narrative Short","travel-selfie-20s",1],
- ["Showcase","Cross-Industry Capability Reel: Highlights","multi-industry-capability-reel"]
-].map(([cat,title,slug,noPage])=>({cat:"AI Demos: "+cat,title,
-  src:`${B}/videos/${slug}.mp4`, page:noPage?`${B}/videos/${slug}.mp4`:`${B}/demo/${slug}/`}));
-const W = [...CLIENT, ...DEMO].map((w,i)=>({...w,i}));
-
-const grid=document.getElementById("grid"), filters=document.getElementById("filters");
-const dlg=document.getElementById("dlg"), player=document.getElementById("player");
-let list=W, cur=0;
-const pad=n=>String(n).padStart(2,"0");
-
-W.forEach(w=>{
-  const el=document.createElement("article");
-  el.className="card"; el.tabIndex=0; el.setAttribute("role","button");
-  el.setAttribute("aria-label",`Play: ${w.title}`); el.dataset.cat=w.cat;
-  const pic=w.poster?`<img loading="lazy" alt="" src="${w.poster}">`:`<video muted playsinline preload="metadata" src="${w.src}#t=0.8"></video>`;
-  el.innerHTML=`<div class="thumb">${pic}<span class="play">&#9654; Play</span></div>
-    <div class="num"><span>${pad(w.i+1)} / ${W.length}</span><span>${w.cat}</span></div><h2>${w.title}</h2>`;
-  const go=()=>{ if(!list.includes(w)) list=W; cur=list.indexOf(w); openPlayer(); };
-  el.addEventListener("click",go);
-  el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}});
-  grid.appendChild(el); w.el=el;
-});
-
-const grp=w=>w.cat.split(":")[0];
-document.getElementById("total").textContent=W.length;
-document.getElementById("breakdown").textContent=": "+[...new Set(W.map(grp))].map(g=>`${g} (${W.filter(w=>grp(w)===g).length})`).join(", ");
-["All",...new Set(W.map(grp))].forEach((c,k)=>{
-  const b=document.createElement("button");
-  const n=c==="All"?W.length:W.filter(w=>grp(w)===c).length;
-  b.textContent=`${c} (${n})`; b.setAttribute("aria-pressed",k===0);
-  b.addEventListener("click",()=>{
-    filters.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));
-    list=c==="All"?W:W.filter(w=>grp(w)===c);
-    W.forEach(w=>w.el.classList.toggle("hidden",!list.includes(w)));
-  });
-  filters.appendChild(b);
-});
-
-function show(){
-  const w=list[cur];
-  player.src=w.src; player.play().catch(()=>{});
-  document.getElementById("dTitle").textContent=w.title;
-  document.getElementById("dMeta").textContent=`Video ${cur+1} of ${list.length}  |  ${w.cat}`;
-  document.getElementById("open").href=w.page;
-  document.getElementById("next").textContent=cur===list.length-1?"Back to first":"Next \u2192";
-}
-function openPlayer(){ if(!dlg.open) dlg.showModal(); show(); }
-const step=d=>{cur=(cur+d+list.length)%list.length; show();};
-document.getElementById("next").onclick=()=>step(1);
-document.getElementById("prev").onclick=()=>step(-1);
-document.getElementById("close").onclick=()=>dlg.close();
-document.getElementById("playAll").onclick=()=>{cur=0; openPlayer();};
-player.addEventListener("ended",()=>{ if(cur<list.length-1) step(1); });
-dlg.addEventListener("close",()=>{player.pause(); player.removeAttribute("src"); player.load();});
-dlg.addEventListener("click",e=>{ if(e.target===dlg) dlg.close(); });
-dlg.addEventListener("keydown",e=>{ if(e.key==="ArrowRight") step(1); if(e.key==="ArrowLeft") step(-1); });
-</script>
+<script src="../js/app.js"></script>
 </body>
 </html>
