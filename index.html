@@ -14,6 +14,8 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="zh-Hant" href="https://419vive.github.io/video-portfolio/">
+<link rel="alternate" hreflang="en" href="https://419vive.github.io/video-portfolio/en/">
 <style>
 :root{
   --paper:#f3ecdf; --ink:#1d1a16; --soft:#6b6257; --line:#cdbfa8;
@@ -26,6 +28,15 @@ body{margin:0;background:var(--paper);color:var(--ink);
   background-image:radial-gradient(rgba(0,0,0,.035) 1px,transparent 1px);background-size:5px 5px}
 a{color:inherit}
 .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+
+.lang-switcher{background:var(--ink);color:var(--paper);padding:10px 0;text-align:center}
+.lang-switcher .wrap{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap}
+.lang-switcher span{font-size:14px;font-weight:500}
+.lang-btn{display:inline-block;padding:6px 16px;border-radius:999px;text-decoration:none;font-size:14px;font-weight:600;transition:all .15s}
+.lang-btn.active{background:var(--paper);color:var(--ink)}
+.lang-btn:not(.active){background:transparent;color:var(--paper);border:1.5px solid var(--paper)}
+.lang-btn:not(.active):hover{background:rgba(255,255,255,.15)}
+
 header{padding:44px 0 18px}
 .kicker{font-size:13px;letter-spacing:.18em;color:var(--soft)}
 h1{font-family:"Kaiti TC","BiauKai","DFKai-SB",serif;font-weight:400;font-size:clamp(40px,8vw,84px);
@@ -76,6 +87,15 @@ footer b{color:var(--ink)}
 </style>
 </head>
 <body>
+
+<div class="lang-switcher">
+  <div class="wrap">
+    <span>語言：</span>
+    <a href="./" class="lang-btn active">中文 (Mandarin)</a>
+    <a href="en/" class="lang-btn">English</a>
+  </div>
+</div>
+
 <header class="wrap">
   <div class="kicker">VIDEO PORTFOLIO ・ 2026</div>
   <h1>賴和鉅<small>JERRY LAI ・ 影音作品集</small></h1>
